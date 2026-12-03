@@ -40,7 +40,8 @@ a { color: inherit; text-decoration: none; }
 .button-secondary { background: transparent; color: var(--ink); }
 .hero-meta { display: flex; gap: 40px; margin-top: 58px; color: var(--muted); font-size: .9rem; }
 .hero-meta i { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #7ea66d; }
-.hero-meta #regional-date-time { flex-basis: 100%; font-variant-numeric: tabular-nums; line-height: 1.35; white-space: normal; overflow-wrap: anywhere; }
+.hero-meta #regional-date-time { flex-basis: 100%; display: inline-flex; align-items: center; width: fit-content; max-width: 100%; margin-top: 4px; padding: 8px 12px; border: 1px solid var(--accent-choice); border-left: 4px solid var(--accent-choice); border-radius: 8px; background: color-mix(in srgb, var(--accent-choice) 15%, var(--paper)); color: var(--ink); font-family: "Courier New", Consolas, monospace; font-size: clamp(.78rem, 2vw, .92rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.35; letter-spacing: .01em; white-space: normal; overflow-wrap: anywhere; }
+.hero-meta #live-local-time { font-family: inherit; }
 .section { padding-block: clamp(72px, 9vw, 110px); }
 .section-tinted { background: var(--tint); }
 .section-heading { border-bottom: 1px solid var(--line); margin-bottom: 42px; }
