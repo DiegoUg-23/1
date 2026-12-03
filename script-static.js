@@ -32,6 +32,26 @@ function getRegionalGreeting() {
 const greeting = document.getElementById('regional-greeting');
 if (greeting) greeting.textContent = getRegionalGreeting();
 
+function updateRegionalDateTime() {
+  const container = document.getElementById('regional-date-time');
+  if (!container) return;
+
+  const now = new Date();
+  const locale = navigator.language || 'en-US';
+  const weekday = new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(now);
+  const date = new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric' }).format(now);
+  const time = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(now);
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local time';
+  const timeElement = container.querySelector('time') || document.createElement('time');
+
+  timeElement.dateTime = now.toISOString();
+  timeElement.textContent = `${weekday}, ${date} · ${time} · ${zone}`;
+  if (!timeElement.parentElement) container.append(timeElement);
+}
+
+updateRegionalDateTime();
+setInterval(updateRegionalDateTime, 1000);
+
 function escapeHtml(value) {
   const element = document.createElement('div');
   element.textContent = value || '';
