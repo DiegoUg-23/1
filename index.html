@@ -6,6 +6,24 @@
   <meta name="description" content="Portfolio and professional CV of Odyek Daniel">
   <title>Odyek Daniel | Information Technology Professional</title>
   <link rel="stylesheet" href="styles.css">
+  <script>
+    function startImmediateClock() {
+      const element = document.getElementById('live-local-time');
+      if (!element) return;
+      const locale = navigator.language || 'en-US';
+      const update = () => {
+        const now = new Date();
+        const weekday = new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(now);
+        const date = new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'short', day: 'numeric' }).format(now);
+        const time = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(now);
+        element.dateTime = now.toISOString();
+        element.textContent = `${weekday}, ${date} · ${time}`;
+      };
+      update();
+      setInterval(update, 1000);
+    }
+    startImmediateClock();
+  </script>
   <script src="script-static.js" defer></script>
 </head>
 <body>
@@ -51,7 +69,10 @@
         <div class="hero-meta" aria-label="Availability">
           <span><i></i> Available for opportunities</span>
           <span>Kampala, Uganda</span>
-          <span id="regional-date-time" aria-live="polite"><time>Loading local date and time…</time></span>
+          <span id="regional-date-time" aria-live="polite">
+            <time id="live-local-time"></time>
+            <noscript>Enable JavaScript to view live local date and time.</noscript>
+          </span>
         </div>
       </div>
       <figure class="profile-card">

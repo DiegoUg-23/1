@@ -42,7 +42,7 @@ function updateRegionalDateTime() {
   const date = new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric' }).format(now);
   const time = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(now);
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local time';
-  const timeElement = container.querySelector('time') || document.createElement('time');
+  const timeElement = container.querySelector('#live-local-time') || container.querySelector('time') || document.createElement('time');
 
   timeElement.dateTime = now.toISOString();
   timeElement.textContent = `${weekday}, ${date} · ${time} · ${zone}`;
