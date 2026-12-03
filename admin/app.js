@@ -1,5 +1,26 @@
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js';
+
+const firebaseConfig = {
+  apiKey: 'AIzaSyBSYxjm0f0dZ0GOqCq_coa0Bkp3iW1tjVw',
+  authDomain: 'my-portfolio-987d2.firebaseapp.com',
+  projectId: 'my-portfolio-987d2',
+  storageBucket: 'my-portfolio-987d2.firebasestorage.app',
+  messagingSenderId: '690124452308',
+  appId: '1:690124452308:web:2cf65a666a4d424765a641',
+  measurementId: 'G-8VB1NWCPC8'
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+const OWNER_EMAIL = 'danielleodyek12@gmail.com';
+
 const form = document.getElementById('portfolio-form');
 const status = document.getElementById('editor-status');
+const adminStatus = document.getElementById('admin-status');
+const signInButton = document.getElementById('google-sign-in');
+const signOutButton = document.getElementById('google-sign-out');
 
 const fields = {
   name: document.getElementById('full-name'),
@@ -28,8 +49,53 @@ async function loadPortfolio() {
   }
 }
 
+signInButton.addEventListener('click', async () => {
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (error) {
+    if (error.code === 'auth/popup-blocked' || error.code === 'auth/popup-closed-by-user') {
+      await signInWithRedirect(auth, provider);
+    } else if (error.code === 'auth/unauthorized-domain') {
+      adminStatus.textContent = 'Add diegoug-23.github.io to Firebase Authentication authorized domains.';
+    } else {
+      adminStatus.textContent = `Sign-in failed: ${error.code || error.message}`;
+    }
+  }
+});
+
+signOutButton.addEventListener('click', () => signOut(auth));
+
+function setOwnerMode(owner) {
+  form.hidden = !owner;
+  signInButton.hidden = owner;
+  signOutButton.hidden = !owner;
+  adminStatus.textContent = owner ? 'Owner verified. Editing mode is active.' : 'Owner verification required.';
+}
+
+setOwnerMode(false);
+
+onAuthStateChanged(auth, async (user) => {
+  if (user && user.email?.toLowerCase() === OWNER_EMAIL) {
+    setOwnerMode(true);
+  } else {
+    if (user) {
+      await signOut(auth);
+      adminStatus.textContent = 'This Google account is not authorized.';
+    }
+    setOwnerMode(false);
+  }
+});
+
+getRedirectResult(auth).catch((error) => {
+  adminStatus.textContent = `Sign-in failed: ${error.code || error.message}`;
+});
+
 form.addEventListener('submit', (event) => {
   event.preventDefault();
+  if (auth.currentUser?.email?.toLowerCase() !== OWNER_EMAIL) {
+    setOwnerMode(false);
+    return;
+  }
 
   const preview = window.open('', '_blank');
   if (!preview) {

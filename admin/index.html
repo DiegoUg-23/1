@@ -16,6 +16,7 @@
     textarea { min-height: 120px; resize: vertical; }
     button { justify-self: start; border: 0; border-radius: 8px; background: #274331; color: white; padding: 11px 18px; font: inherit; font-weight: 700; cursor: pointer; }
     #editor-status { min-height: 24px; color: #4f6753; }
+    [hidden] { display: none !important; }
   </style>
 </head>
 <body>
@@ -23,7 +24,10 @@
     <section class="panel">
       <h1>Portfolio Admin</h1>
       <p>Edit the main portfolio details and preview them.</p>
-      <form id="portfolio-form">
+      <p id="admin-status" aria-live="polite">Owner verification required.</p>
+      <button id="google-sign-in" type="button">Sign in with Google</button>
+      <button id="google-sign-out" type="button" hidden>Sign out</button>
+      <form id="portfolio-form" hidden>
         <label>Full name <input id="full-name" name="name"></label>
         <label>Professional title <input id="professional-title" name="title"></label>
         <label>Email <input id="email" name="email" type="email"></label>
@@ -34,6 +38,6 @@
       <p id="editor-status" aria-live="polite"></p>
     </section>
   </main>
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
