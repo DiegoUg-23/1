@@ -167,3 +167,33 @@ function openLibrary(id) {
 
 document.querySelectorAll('[data-open-library]').forEach((button) => button.addEventListener('click', () => openLibrary(button.dataset.openLibrary)));
 document.querySelectorAll('[data-close-library]').forEach((button) => button.addEventListener('click', () => document.getElementById(button.dataset.closeLibrary)?.close?.()));
+
+const chatLauncher = document.getElementById('chat-launcher');
+const chatPanel = document.getElementById('chat-panel');
+const chatClose = document.getElementById('chat-close');
+const chatForm = document.getElementById('chat-form');
+
+function setChatOpen(open) {
+  if (!chatPanel || !chatLauncher) return;
+  chatPanel.hidden = !open;
+  chatLauncher.setAttribute('aria-expanded', String(open));
+  if (open) document.getElementById('chat-name')?.focus();
+}
+
+chatLauncher?.addEventListener('click', () => setChatOpen(chatPanel.hidden));
+chatClose?.addEventListener('click', () => setChatOpen(false));
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && chatPanel && !chatPanel.hidden) setChatOpen(false);
+});
+
+chatForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const name = document.getElementById('chat-name')?.value.trim();
+  const message = document.getElementById('chat-message')?.value.trim();
+  if (!name || !message) return;
+
+  const text = `Hello Odyek, I'm ${name}. ${message}`;
+  const whatsappUrl = `https://wa.me/256766304396?text=${encodeURIComponent(text)}`;
+  window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+});
