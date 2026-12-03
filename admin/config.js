@@ -2,7 +2,7 @@ window.CMS.init({
   config: {
     backend: {
       name: 'github',
-      repo: 'YOUR_GITHUB_USERNAME/YOUR_REPOSITORY',
+      repo: 'DiegoUg-23/1',
       branch: 'main'
     },
     media_folder: 'assets/uploads',
