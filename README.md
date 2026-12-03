@@ -66,12 +66,50 @@ To add other Word, Excel, PDF, or presentation files:
 3. Set the card link to `assets/documents/your-file-name.ext`.
 4. Use the `download` attribute for direct downloads or remove it for an in-browser link.
 
-## Visitor-only mode
+## Admin setup with GitHub OAuth
 
-The portfolio is public and cannot be edited from the website.
+The public portfolio remains read-only. The `/admin/` editor is accessible only after the configured GitHub account authenticates.
 
-- The admin route contains no public editing or login controls.
-- Visitors can browse the portfolio, libraries, and CV generator.
-- Administrative changes must be made through the repository files and redeployed.
+### 1. Create a GitHub OAuth App
+
+Open **GitHub → Settings → Developer settings → OAuth Apps → New OAuth App**.
+
+Use:
+
+- **Application name:** Portfolio Admin
+- **Homepage URL:** your Render URL
+- **Authorization callback URL:** `https://YOUR-RENDER-SERVICE.onrender.com/auth/github/callback`
+
+Copy the OAuth App **Client ID** and generate a **Client Secret**.
+
+### 2. Create a fine-grained GitHub token
+
+Open **GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens**.
+
+Grant access only to `DiegoUg-23/1`, with repository permissions:
+
+- **Contents:** Read and write
+- **Actions:** Read (optional, for deployment monitoring)
+
+### 3. Configure Render
+
+Create a Render Web Service from this repository and set these environment variables:
+
+- `PUBLIC_URL=https://YOUR-RENDER-SERVICE.onrender.com`
+- `GITHUB_OWNER=DiegoUg-23`
+- `GITHUB_REPO=1`
+- `GITHUB_ADMIN_LOGIN=diegoug`
+- `GITHUB_OAUTH_CLIENT_ID=<OAuth App Client ID>`
+- `GITHUB_OAUTH_CLIENT_SECRET=<OAuth App Client Secret>`
+- `GITHUB_TOKEN=<fine-grained GitHub token>`
+- `SESSION_SECRET=<long random secret>`
+
+The callback URL must exactly match `PUBLIC_URL` plus `/auth/github/callback`.
+
+### 4. Deploy and sign in
+
+Deploy the Render service, open `https://YOUR-RENDER-SERVICE.onrender.com/admin/`, and sign in with GitHub account `diegoug`. Only that login can load or save `index.html`.
+
+GitHub Pages remains the public read-only site. Saving in the admin commits to `main`, which triggers the existing Pages workflow.
 
 

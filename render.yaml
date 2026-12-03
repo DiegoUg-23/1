@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: portfolio-admin
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: PUBLIC_URL
+        sync: false
+      - key: GITHUB_OWNER
+        value: DiegoUg-23
+      - key: GITHUB_REPO
+        value: "1"
+      - key: GITHUB_ADMIN_LOGIN
+        value: diegoug
+      - key: GITHUB_OAUTH_CLIENT_ID
+        sync: false
+      - key: GITHUB_OAUTH_CLIENT_SECRET
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
