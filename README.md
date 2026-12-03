@@ -66,17 +66,12 @@ To add other Word, Excel, PDF, or presentation files:
 3. Set the card link to `assets/documents/your-file-name.ext`.
 4. Use the `download` attribute for direct downloads or remove it for an in-browser link.
 
-## Owner Google login setup
+## Visitor-only mode
 
-Use exactly these settings:
+The portfolio is public and cannot be edited from the website.
 
-1. Firebase Console → **Authentication → Sign-in method** → enable **Google**.
-2. Firebase Console → **Authentication → Settings → Authorized domains** → add `localhost`, `127.0.0.1`, and your public hosting domain.
-3. Firebase Console → **Firestore Database** → create a database and publish `firestore.rules`.
-4. Firebase Console → **Storage** → enable Storage and publish `storage.rules`.
-5. Run or host the site through `http://localhost:8080` or your public HTTPS domain, not by opening `index.html` directly.
-6. Click **Owner sign in** and sign in with `danielleodyek12@gmail.com`.
-
-Visitors can open the Photos and Files libraries without signing in. Only the owner can see upload controls and generate or edit the CV.
+- The admin route contains no public editing or login controls.
+- Visitors can browse the portfolio, libraries, and CV generator.
+- Administrative changes must be made through the repository files and redeployed.
 
 

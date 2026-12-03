@@ -9,35 +9,16 @@
     body { margin: 0; background: #eef2ef; color: #17211b; }
     main { max-width: 760px; margin: 32px auto; padding: 24px; }
     .panel { background: white; border: 1px solid #d8dfd9; border-radius: 16px; padding: 24px; box-shadow: 0 12px 30px rgb(31 55 40 / 8%); }
-    h1 { margin-top: 0; }
-    form { display: grid; gap: 16px; }
-    label { display: grid; gap: 6px; font-weight: 700; }
-    input, textarea { width: 100%; box-sizing: border-box; border: 1px solid #bcc7be; border-radius: 8px; padding: 10px 12px; font: inherit; }
-    textarea { min-height: 120px; resize: vertical; }
-    button { justify-self: start; border: 0; border-radius: 8px; background: #274331; color: white; padding: 11px 18px; font: inherit; font-weight: 700; cursor: pointer; }
-    #editor-status { min-height: 24px; color: #4f6753; }
-    [hidden] { display: none !important; }
+    a { display: inline-block; margin-top: 12px; color: white; background: #274331; border-radius: 8px; padding: 11px 18px; text-decoration: none; font-weight: 700; }
   </style>
 </head>
 <body>
   <main>
     <section class="panel">
-      <h1>Portfolio Admin</h1>
-      <p>Edit the main portfolio details and preview them.</p>
-      <p id="admin-status" aria-live="polite">Owner verification required.</p>
-      <button id="google-sign-in" type="button">Sign in with Google</button>
-      <button id="google-sign-out" type="button" hidden>Sign out</button>
-      <form id="portfolio-form" hidden>
-        <label>Full name <input id="full-name" name="name"></label>
-        <label>Professional title <input id="professional-title" name="title"></label>
-        <label>Email <input id="email" name="email" type="email"></label>
-        <label>Phone <input id="phone" name="phone" type="tel"></label>
-        <label>Summary <textarea id="summary" name="summary"></textarea></label>
-        <button type="submit">Preview portfolio</button>
-      </form>
-      <p id="editor-status" aria-live="polite"></p>
+      <h1>Portfolio Administration</h1>
+      <p>This site is currently visitor-only. No public editing controls are available.</p>
+      <a href="../">Return to portfolio</a>
     </section>
   </main>
-  <script type="module" src="app.js"></script>
 </body>
 </html>
