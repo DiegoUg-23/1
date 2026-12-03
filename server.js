@@ -21,7 +21,8 @@ const types = {
 
 http.createServer((request, response) => {
   const requestPath = decodeURIComponent(request.url.split('?')[0]);
-  const relativePath = requestPath === '/' ? 'index.html' : requestPath.replace(/^\/+/, '');
+  let relativePath = requestPath === '/' ? 'index.html' : requestPath.replace(/^\/+/, '');
+  if (relativePath.endsWith('/')) relativePath += 'index.html';
   const filePath = path.resolve(root, relativePath);
 
   if (!filePath.startsWith(root)) {

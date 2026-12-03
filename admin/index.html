@@ -4,10 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio Admin</title>
-  <script src="https://unpkg.com/decap-cms@3.8.3/dist/decap-cms.js"></script>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #eef2ef; color: #17211b; }
+    main { max-width: 760px; margin: 32px auto; padding: 24px; }
+    .panel { background: white; border: 1px solid #d8dfd9; border-radius: 16px; padding: 24px; box-shadow: 0 12px 30px rgb(31 55 40 / 8%); }
+    h1 { margin-top: 0; }
+    form { display: grid; gap: 16px; }
+    label { display: grid; gap: 6px; font-weight: 700; }
+    input, textarea { width: 100%; box-sizing: border-box; border: 1px solid #bcc7be; border-radius: 8px; padding: 10px 12px; font: inherit; }
+    textarea { min-height: 120px; resize: vertical; }
+    button { justify-self: start; border: 0; border-radius: 8px; background: #274331; color: white; padding: 11px 18px; font: inherit; font-weight: 700; cursor: pointer; }
+    #editor-status { min-height: 24px; color: #4f6753; }
+  </style>
 </head>
 <body>
-  <div id="nc-root"></div>
-  <script src="config.js"></script>
+  <main>
+    <section class="panel">
+      <h1>Portfolio Admin</h1>
+      <p>Edit the main portfolio details and preview them.</p>
+      <form id="portfolio-form">
+        <label>Full name <input id="full-name" name="name"></label>
+        <label>Professional title <input id="professional-title" name="title"></label>
+        <label>Email <input id="email" name="email" type="email"></label>
+        <label>Phone <input id="phone" name="phone" type="tel"></label>
+        <label>Summary <textarea id="summary" name="summary"></textarea></label>
+        <button type="submit">Preview portfolio</button>
+      </form>
+      <p id="editor-status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
 </body>
 </html>
