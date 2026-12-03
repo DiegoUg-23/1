@@ -1,4 +1,4 @@
-window.CMS.init({
+window.CMS && window.CMS.init({
   config: {
     backend: {
       name: 'github',
